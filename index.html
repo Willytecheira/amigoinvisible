@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2b22">
+<title>Amigo Invisible 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --pino:#0b2b22; --noche:#061712; --rojo:#c8102e; --rojo2:#8f0b20; --oro:#e8b84a; --crema:#fff8ec; --tinta:#2a1c14; }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--noche); }
+  body {
+    min-height: 100dvh; color: var(--crema);
+    font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 70% at 50% 0%, #17503d 0%, var(--pino) 45%, var(--noche) 100%) fixed;
+    padding: max(20px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  main { max-width: 440px; margin: 0 auto; position: relative; z-index: 1; }
+  h1, h2, .festivo { font-family: "Mountains of Christmas", Georgia, serif; font-weight: 700; }
+  header { text-align: center; padding: 14px 0 22px; }
+  h1 { font-size: 3rem; line-height: 1; color: var(--crema); text-shadow: 0 3px 0 var(--rojo2), 0 0 28px #e8b84a55; }
+  h1 span { color: var(--oro); }
+  header p { opacity: .8; margin-top: 8px; }
+
+  /* luces */
+  .luces { display: flex; justify-content: space-around; margin: 0 -18px 6px; border-top: 2px solid #0006; }
+  .luces i { width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; margin-top: 3px; animation: luz 1.6s infinite alternate; }
+  .luces i:nth-child(3n)   { background: var(--rojo); color: var(--rojo); }
+  .luces i:nth-child(3n+1) { background: var(--oro);  color: var(--oro); animation-delay: .5s; }
+  .luces i:nth-child(3n+2) { background: #4fd18b;     color: #4fd18b;    animation-delay: 1s; }
+  @keyframes luz { from { opacity: .35; box-shadow: none; } to { opacity: 1; box-shadow: 0 0 12px 2px currentColor; } }
+
+  /* nieve */
+  .copo { position: fixed; top: -5vh; color: #fff; opacity: .7; pointer-events: none; animation: cae linear infinite; z-index: 0; }
+  @keyframes cae { to { transform: translate(6vw, 110vh) rotate(360deg); } }
+
+  .tarjeta { background: var(--crema); color: var(--tinta); border-radius: 22px; padding: 20px; box-shadow: 0 18px 40px #0008, inset 0 0 0 2px #e8b84a66; }
+  .tarjeta + .tarjeta { margin-top: 16px; }
+  h2 { font-size: 1.7rem; color: var(--rojo2); margin-bottom: 10px; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: 10px 0 4px; }
+  input { width: 100%; font: inherit; padding: 14px; border: 2px solid #e2d5bd; border-radius: 14px; background: #fff; color: var(--tinta); }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+  button, .btn {
+    display: block; width: 100%; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer;
+    padding: 15px; border: 0; border-radius: 14px; margin-top: 14px; color: #fff;
+    background: linear-gradient(var(--rojo), var(--rojo2)); box-shadow: 0 4px 0 #5e0715; transition: transform .1s;
+  }
+  button:active, .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #5e0715; }
+  button:disabled { filter: grayscale(1); opacity: .5; cursor: not-allowed; }
+  .oro { background: linear-gradient(#f3cf73, #d79f2b); color: #3b2a05; box-shadow: 0 4px 0 #94690f; font-size: 1.15rem; }
+  .fantasma { background: none; box-shadow: none; color: var(--crema); opacity: .75; font-weight: 500; text-decoration: underline; }
+  .error { color: var(--rojo); font-size: .9rem; min-height: 1.3em; margin-top: 6px; }
+  .nota { font-size: .9rem; opacity: .75; }
+
+  ul { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #d9c9aa; }
+  li:last-child { border: 0; }
+  .avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: #f3e6cc; }
+  .quien { flex: 1; min-width: 0; }
+  .quien b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .quien small { opacity: .6; }
+  li button, li .btn { width: auto; margin: 0; padding: 10px 14px; font-size: .9rem; }
+  li .quitar { background: none; box-shadow: none; color: #a0907a; font-size: 1.3rem; padding: 6px 10px; }
+  li .wa { background: linear-gradient(#2fd36b, #128c4a); box-shadow: 0 3px 0 #0b5c30; }
+  li .wa.enviado { background: #e6dcc6; color: #6b5d48; box-shadow: none; }
+
+  /* revelado */
+  #revelar { text-align: center; padding-top: 8px; }
+  #revelar .hola { font-size: 1.2rem; opacity: .9; }
+  .escena { position: relative; height: 300px; margin: 22px 0 6px; }
+  .regalo { position: absolute; left: 50%; bottom: 20px; width: 170px; height: 130px; margin-left: -85px; padding: 0; border-radius: 10px;
+    background: linear-gradient(90deg, transparent 42%, var(--oro) 42% 58%, transparent 58%), linear-gradient(var(--rojo), var(--rojo2));
+    box-shadow: 0 16px 30px #000a; animation: tiembla 2.4s infinite; transition: opacity .5s .2s, transform .5s .2s; }
+  .regalo::before { content: ""; position: absolute; left: -12px; right: -12px; top: -34px; height: 40px; border-radius: 8px;
+    background: linear-gradient(90deg, transparent 43%, var(--oro) 43% 57%, transparent 57%), linear-gradient(#e0193a, var(--rojo));
+    box-shadow: 0 4px 0 #0003; transition: transform .7s cubic-bezier(.3,1.6,.5,1), opacity .7s; }
+  .regalo::after { content: "🎀"; position: absolute; left: 50%; top: -78px; font-size: 3.4rem; transform: translateX(-50%); transition: transform .7s, opacity .5s; }
+  @keyframes tiembla { 0%,80%,100% { transform: rotate(0); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
+  .abierto .regalo { animation: none; opacity: 0; transform: scale(.7) translateY(30px); pointer-events: none; }
+  .abierto .regalo::before { transform: translateY(-160px) rotate(-25deg); opacity: 0; }
+  .abierto .regalo::after { transform: translate(-50%, -200px) rotate(40deg); opacity: 0; }
+  .nombre { position: absolute; inset: 0; display: grid; place-content: center; opacity: 0; transform: scale(.3); transition: opacity .5s .35s, transform .8s .35s cubic-bezier(.2,1.7,.4,1); }
+  .abierto .nombre { opacity: 1; transform: none; }
+  .nombre small { font: inherit; font-size: 1.1rem; opacity: .85; }
+  .nombre strong { font-family: "Mountains of Christmas", Georgia, serif; font-size: clamp(2.6rem, 15vw, 4.4rem); line-height: 1.05; color: var(--oro); text-shadow: 0 3px 0 var(--rojo2), 0 0 40px #e8b84a88; overflow-wrap: anywhere; }
+  .pista { animation: late 1.4s infinite; }
+  @keyframes late { 50% { opacity: .4; } }
+  .abierto ~ .pista { visibility: hidden; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01s !important; } .copo { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header>
+    <h1>Amigo <span>Invisible</span></h1>
+    <p id="lema">Anota a todos, toca sortear y listo ✨</p>
+  </header>
+
+  <!-- 1. Registro -->
+  <section id="registro" hidden>
+    <form class="tarjeta" id="alta" novalidate>
+      <h2>¿Quién juega?</h2>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" autocomplete="off" maxlength="30" placeholder="Ej: Ana" required>
+      <label for="cel">Celular (con código de país)</label>
+      <input id="cel" type="tel" inputmode="tel" autocomplete="off" placeholder="+598 99 123 456" required>
+      <p class="error" id="error" role="alert"></p>
+      <button>＋ Agregar</button>
+    </form>
+    <div class="tarjeta">
+      <h2 id="cuenta">Participantes</h2>
+      <ul id="lista"></ul>
+      <p class="nota" id="faltan"></p>
+      <button class="oro" id="sortear">🎁 ¡Sortear!</button>
+    </div>
+  </section>
+
+  <!-- 2. Sorteo hecho: enviar a cada uno -->
+  <section id="hecho" hidden>
+    <div class="tarjeta">
+      <h2>¡Sorteo hecho! 🎉</h2>
+      <p class="nota" id="comoEnviar"></p>
+      <ul id="envios"></ul>
+    </div>
+    <button class="fantasma" id="reiniciar">Empezar un sorteo nuevo</button>
+  </section>
+
+  <!-- 3. Lo que ve cada participante -->
+  <section id="revelar" hidden>
+    <p class="hola">Hola <b id="rDe"></b>, tu amigo invisible es…</p>
+    <div class="escena" id="escena">
+      <div class="nombre" aria-live="polite"><small>Le regalas a</small><strong id="rPara"></strong><small>🤫 ¡No se lo cuentes a nadie!</small></div>
+      <button class="regalo" id="regalo" aria-label="Abrir el regalo"></button>
+    </div>
+    <p class="pista">👆 Toca el regalo para abrirlo</p>
+    <a class="btn fantasma" href="./">Organizar mi propio sorteo</a>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
+const EMOJIS = ['🎅','🤶','🦌','⛄','🧝','🎄','🍪','🔔','⭐','🧦'];
+
+let S = JSON.parse(localStorage.amigoInvisible || 'null') || { gente: [], sorteo: null };
+const guardar = () => localStorage.amigoInvisible = JSON.stringify(S);
+
+// Baraja y arma una ronda: cada uno le regala al siguiente. Nadie se saca a sí mismo.
+function sortear(n) {
+  const o = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  const r = []; o.forEach((p, i) => r[p] = o[(i + 1) % n]); return r;
+}
+
+// El resultado viaja en el link (base64url), sin servidor.
+// ponytail: está ofuscado, no cifrado; quien tenga el link ajeno puede abrirlo. Backend si hace falta secreto real.
+const codificar = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const decodificar = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+
+const enLinea = location.protocol.startsWith('http');
+function linkWhatsApp(i) {
+  const de = S.gente[i], para = S.gente[S.sorteo[i]];
+  const msj = enLinea
+    ? `🎄 ¡Hola ${de.n}! Ya se sorteó el Amigo Invisible. Toca aquí para descubrir a quién le regalas 🎁\n${location.origin}${location.pathname}#${codificar({ d: de.n, p: para.n })}`
+    : `🎄 ¡Hola ${de.n}! Ya se sorteó el Amigo Invisible. Te tocó regalarle a: ${para.n} 🎁 ¡No se lo cuentes a nadie! 🤫`;
+  return `https://wa.me/${de.t}?text=${encodeURIComponent(msj)}`;
+}
+
+function pintar() {
+  let r = null;
+  try { if (location.hash.length > 1) r = decodificar(location.hash.slice(1)); } catch {}
+  const vista = r && r.d && r.p ? 'revelar' : S.sorteo ? 'hecho' : 'registro';
+  for (const v of ['registro', 'hecho', 'revelar']) $(v).hidden = v !== vista;
+  $('lema').hidden = vista === 'revelar';
+
+  if (vista === 'revelar') { $('rDe').textContent = r.d; $('rPara').textContent = r.p; return; }
+
+  if (vista === 'registro') {
+    const n = S.gente.length;
+    $('cuenta').textContent = n ? `Participantes (${n})` : 'Participantes';
+    $('lista').replaceChildren(...S.gente.map((g, i) => el('li', {},
+      el('span', { className: 'avatar', ariaHidden: 'true' }, EMOJIS[i % EMOJIS.length]),
+      el('span', { className: 'quien' }, el('b', {}, g.n), el('small', {}, '+' + g.t)),
+      el('button', { className: 'quitar', ariaLabel: 'Quitar a ' + g.n, onclick() { S.gente.splice(i, 1); guardar(); pintar(); } }, '✕'))));
+    $('faltan').textContent = n < 3 ? `Faltan ${3 - n} para poder sortear (mínimo 3).` : '';
+    $('sortear').disabled = n < 3;
+    return;
+  }
+
+  $('comoEnviar').textContent = enLinea
+    ? 'Envíale a cada uno su regalo sorpresa por WhatsApp. Nadie ve el resultado de los demás, ¡ni siquiera tú!'
+    : 'Envíale a cada uno su resultado por WhatsApp. (Abierta como archivo local, el nombre va escrito en el mensaje.)';
+  $('envios').replaceChildren(...S.gente.map((g, i) => el('li', {},
+    el('span', { className: 'avatar', ariaHidden: 'true' }, EMOJIS[i % EMOJIS.length]),
+    el('span', { className: 'quien' }, el('b', {}, g.n), el('small', {}, '+' + g.t)),
+    el('a', { className: 'btn wa' + (g.ok ? ' enviado' : ''), href: linkWhatsApp(i), target: '_blank', rel: 'noopener',
+      onclick() { g.ok = true; guardar(); setTimeout(pintar); } }, g.ok ? '✓ Reenviar' : 'Enviar 💬'))));
+}
+
+$('alta').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nombre').value.trim(), t = $('cel').value.replace(/\D/g, '');
+  const err = !n ? 'Escribe un nombre.'
+    : t.length < 10 || t.length > 15 ? 'Escribe el celular completo con código de país (ej: +598 99 123 456).'
+    : S.gente.some(g => g.t === t) ? 'Ese celular ya está anotado.'
+    : S.gente.some(g => g.n.toLowerCase() === n.toLowerCase()) ? 'Ya hay alguien con ese nombre; agrégale el apellido.' : '';
+  $('error').textContent = err;
+  if (err) return;
+  S.gente.push({ n, t }); guardar();
+  e.target.reset(); $('nombre').focus(); pintar();
+};
+$('sortear').onclick = () => { S.sorteo = sortear(S.gente.length); guardar(); pintar(); scrollTo(0, 0); };
+$('reiniciar').onclick = () => {
+  if (!confirm('¿Empezar de nuevo? Se borra este sorteo (los participantes quedan).')) return;
+  S.sorteo = null; S.gente.forEach(g => delete g.ok); guardar(); pintar();
+};
+$('regalo').onclick = () => { $('escena').classList.add('abierto'); nevar(40, '🎉✨⭐🎁'); };
+onhashchange = pintar;
+
+function nevar(cuantos, simbolos = '❄❅•') {
+  const s = [...simbolos];
+  for (let i = 0; i < cuantos; i++) document.body.append(el('span', { className: 'copo', ariaHidden: 'true',
+    style: `left:${Math.random() * 100}vw;font-size:${8 + Math.random() * 16}px;animation-duration:${6 + Math.random() * 10}s;animation-delay:-${Math.random() * 12}s` },
+    s[i % s.length]));
+}
+
+// Autochequeo: abrir con ?test
+if (location.search === '?test') {
+  for (let n = 3; n < 40; n++) for (let k = 0; k < 200; k++) {
+    const r = sortear(n);
+    console.assert(r.every((p, i) => p !== i) && new Set(r).size === n, 'sorteo inválido', r);
+  }
+  const o = { d: 'José Ñandú', p: 'Zoë 🎄' };
+  console.assert(JSON.stringify(decodificar(codificar(o))) === JSON.stringify(o), 'codificación rota');
+  console.log('test ok');
+}
+
+nevar(28);
+pintar();
+</script>
+</body>
+</html>
